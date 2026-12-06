@@ -53,7 +53,7 @@ _Avoid_: overtime, crunch, burnout, overload, heroics
 ### Quality
 
 **Defect**:
-A **Piece** that does not do what was asked, found after the **Team Member** who made it called it finished.
+Something a **Team** made or runs that does not do what was asked, found after the **Team Member** who made it handed it on.
 _Avoid_: bug, issue, incident, ticket, regression
 
 **Rework**:
@@ -61,8 +61,16 @@ The repair of a **Defect**, done by the **Team** that made it.
 _Avoid_: bugfix, hotfix, patch, reopening, back to dev
 
 **Defect Category**:
-How far a **Defect** travelled before it was found: A inside the **Team** that made it, B by a later **Team** of the **Line**, C after delivery by the **Line** itself, D by its **Customer** or its **Users**.
+How far a **Defect** travelled, told by who found it: A the **Team** that made it, B someone else inside the company, C the **Customer**, D the **Users**.
 _Avoid_: severity, criticality, priority, P1 to P4
+
+**Defect Board**:
+The one view of a **Team**'s **Defects** by **Defect Category**, with how long each has waited for a **Countermeasure**.
+_Avoid_: bug tracker, backlog, dashboard, quality report, incident list
+
+**Recurrence**:
+A **Defect** like an earlier one, found after that one's **Countermeasure**.
+_Avoid_: regression, duplicate, reopened, repeat offender
 
 **Defect Sheet**:
 The five lines a **Team** writes about one **Defect** for the other **Teams**: what happened, why it was made, why it passed, what changed where it was made, what changed where it passed.
@@ -370,11 +378,15 @@ _Avoid_: onboarding, signup, adoption, rollout, subscription
 
 - A **Piece** that leaves a **Team** needs no **Rework** later: this is a **Standard** of every **Team**, so every **Defect** of **Defect Category** B, C or D is a **Gap** of the **Team** that made it; a **Defect** of **Defect Category** A was caught in time and is the result to aim for
 - Quality comes before pace: a **Defect** is shown ahead of **Takt Time** and **Cycle Time** in every view, and a **Line** on its **Takt Time** that passes **Defects** on is not on pace
-- Anyone signed in to the platform records a **Defect** in one line, against the work of any **Line**, their own or another: what was found and where; nobody records one without signing in
+- Anyone signed in to the platform records a **Defect** in one line, against the work of any **Line**, their own or another: what was found and where; on the platform nobody records one without signing in
+- **Standalone**, a **Defect Board** is reached by a link that only its **Team** has, with no sign-in: whoever holds the link reads and records
 - Recording a **Defect** never asks who made it; the finder says what they saw of the work
 - Someone with no access, for example a shopper, reaches the platform through a person who has it: whoever received the complaint records the **Defect**
 - A **Defect** whose maker is not known belongs to the **Group Leader** of the **Line** it was found in, until the **Team** that made it is named; no **Defect** is ever nobody's
 - A **Defect** has exactly one **Defect Category**, from A to D; the further it travelled, the worse, and the aim is to find **Defects** earlier, not to count fewer
+- The **Defect Category** follows from who found the **Defect**, which the finder always knows; nobody has to judge it
+- A **Team** has exactly one **Defect Board**; it shows where **Defects** are found and how long they wait, never a score and never a person
+- A **Defect** can be linked to one earlier **Defect** like it; when the earlier one already had a **Countermeasure**, the later one is a **Recurrence**, and that **Countermeasure** did not hold
 - A **Defect** has zero or one **Defect Sheet**: expected for **Defect Category** C and D, offered for A and B, where one line of **Countermeasure** is enough
 - Every **Team** of the **Line** reads a **Defect Sheet**; the **Group Leader** passes it to another **Line** when it applies there
 - A **Defect Sheet** names **Teams** and steps, never a **Team Member**
@@ -460,7 +472,9 @@ _Avoid_: onboarding, signup, adoption, rollout, subscription
 - The **Mix** calculated from the **Demands** waiting — resolved: refused. It gives the **Line** to the loudest **Product**; the **Mix** follows the **Asks**.
 - The **Mix** calculated from the **Pieces** a **Product** received before — resolved: refused. A starved **Product** would get less each time and a new one nothing; what was received is an **Actual**.
 - A tool for the steps of a kaizen — resolved: refused. A **Team** runs its kaizen its own way; the platform must show the change by the facts, not by a template that was filled. The **Defect Sheet** is the one frame, because other **Teams** read it to avoid the same **Defect**.
-- **Defect Category** letters — resolved: A to D, earliest to latest, at the grain of the **Team**, as in Nomura's Dantotsu; a five-stage A to E version for software splits A in two (found by the maker, found by the rest of the team).
+- **Defect Category** letters — resolved: A to D as in Nomura's Dantotsu (in-process, internally found, externally found, market), read as who found it: the **Team**, someone else inside, the **Customer**, the **Users**. An earlier wording had C as "after delivery, by the **Line** itself" and D as "**Customer** or **Users**"; that merged Nomura's C and D. A five-stage A to E version for software splits A in two.
+- "finished" in the definition of **Defect** — resolved: "handed it on". **Finished** is the state of a **Piece** the **Line** has done all its work on.
+- A **Defect** as a **Piece** only — resolved: something a **Team** made or runs. A failed backup is a **Defect** and no **Piece**, and a **Team** with no **Line** has **Defects** too.
 - "learn from them" in the promise — resolved: the platform holds two lines beside a **Gap**, its **Countermeasure** and its **Learning**, and no method; whether the **Team** learned is shown by whether the **Gap** came back.
 - "independent tools" and "a whole platform" — resolved: two ways in, not one with options. A tool is used **Standalone** by anyone; the platform starts at the **Commitment** of a whole **Team**.
 - "Bluebin" was the name of the tool that runs a **Line** — resolved: Bluebin is the platform. The tool that runs a **Line** is called Line, by what it runs; "Kanban" is refused as its name, because a kanban is one signal inside a **Line** and the word reads as a board of cards.
