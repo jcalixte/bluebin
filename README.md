@@ -2,6 +2,8 @@
 
 A platform of independent tools, built on the Toyota Production System, that helps a company become a learning company.
 
+Its homepage, [bluebin.app](https://bluebin.app), is the static page in [`site/`](site/). Coolify builds it from the `Dockerfile` on each push to `main`.
+
 <!-- docs:start -->
 ## Documentation
 

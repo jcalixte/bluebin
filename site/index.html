@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bluebin — tools for a learning company</title>
+    <meta
+      name="description"
+      content="Bluebin is a platform of independent tools, built on the Toyota Production System, that helps a company become a learning company."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+        --bg: #ffffff;
+        --surface: #f4f5f8;
+        --text: #18181b;
+        --muted: #52525b;
+        --line: #d4d4d8;
+        --primary: #1e3799;
+        --primary-hover: #182c7a;
+        --on-primary: #ffffff;
+
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 0.75rem;
+        --space-4: 1rem;
+        --space-6: 1.5rem;
+        --space-8: 2rem;
+        --space-12: 3rem;
+        --space-16: 4rem;
+
+        --radius: 0.5rem;
+        --step-0: 1.0625rem;
+        --step-1: 1.25rem;
+        --step-4: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+        --measure: 38rem;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d232a;
+          --surface: #252d36;
+          --text: #e5e7eb;
+          --muted: #a1a1aa;
+          --line: #3a4450;
+          --primary: #7289e3;
+          --primary-hover: #8c9feb;
+          --on-primary: #0d1117;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: var(--step-0);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        width: min(100% - 2 * var(--space-6), 64rem);
+        margin-inline: auto;
+      }
+
+      a {
+        color: var(--primary);
+        text-underline-offset: 0.2em;
+      }
+
+      a:hover {
+        color: var(--primary-hover);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      header {
+        padding-block: var(--space-6);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-3);
+        font-weight: 600;
+        font-size: var(--step-1);
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      main {
+        padding-block: var(--space-12) var(--space-16);
+      }
+
+      .hero {
+        display: grid;
+        gap: var(--space-8);
+        align-items: end;
+        padding-bottom: var(--space-12);
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* The blue bin itself: one empty bin is the signal to make more. */
+      .bin {
+        width: clamp(4.5rem, 3rem + 6vw, 8rem);
+        aspect-ratio: 1;
+        border-radius: var(--radius);
+        background: var(--primary);
+        box-shadow: inset 0 -0.6rem 0 rgb(0 0 0 / 0.18);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: var(--step-4);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+        max-width: 16ch;
+      }
+
+      .lede {
+        margin: var(--space-4) 0 0;
+        max-width: var(--measure);
+        color: var(--muted);
+        font-size: var(--step-1);
+        text-wrap: pretty;
+      }
+
+      @media (min-width: 48rem) {
+        .hero {
+          grid-template-columns: auto 1fr;
+          gap: var(--space-12);
+        }
+      }
+
+      .tools {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .tool {
+        display: grid;
+        gap: var(--space-4);
+        padding-block: var(--space-8);
+        border-bottom: 1px solid var(--line);
+      }
+
+      @media (min-width: 48rem) {
+        .tool {
+          grid-template-columns: 4rem 1fr auto;
+          align-items: baseline;
+          gap: var(--space-6);
+        }
+      }
+
+      .station {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .tool h2 {
+        margin: 0;
+        font-size: var(--step-1);
+        line-height: 1.25;
+      }
+
+      .tool p {
+        margin: var(--space-1) 0 0;
+        max-width: var(--measure);
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding-inline: var(--space-6);
+        border: 1px solid var(--primary);
+        border-radius: var(--radius);
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          background-color 150ms var(--ease),
+          border-color 150ms var(--ease),
+          transform 150ms var(--ease);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+        color: var(--on-primary);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background: var(--surface);
+        border-color: var(--primary-hover);
+        color: var(--primary-hover);
+      }
+
+      footer {
+        padding-block: var(--space-8);
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="32" height="32" />
+        Bluebin
+      </a>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" aria-labelledby="title">
+        <div class="bin" aria-hidden="true"></div>
+        <div>
+          <h1 id="title">Tools for a learning company</h1>
+          <p class="lede">
+            Independent tools, built on the Toyota Production System. A team starts with one, by
+            itself, and the company learns from where the work is done.
+          </p>
+        </div>
+      </section>
+
+      <ul class="tools" aria-label="Tools">
+        <li class="tool">
+          <span class="station" aria-hidden="true">01</span>
+          <div>
+            <h2>Line</h2>
+            <p>
+              Runs a team's daily pull flow: each Piece crosses the Line at the pace the Customer
+              asks for, and work moves only when the next step pulls it.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://line.bluebin.app/">Open Line</a>
+            <a class="btn btn-outline" href="https://try.line.bluebin.app/line">Try it</a>
+          </div>
+        </li>
+        <li class="tool">
+          <span class="station" aria-hidden="true">02</span>
+          <div>
+            <h2>Macroplan</h2>
+            <p>Keeps the week-by-week promise of each Demand, and what its delivery taught.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-outline" href="https://macroplan.bluebin.app/">Open Macroplan</a>
+          </div>
+        </li>
+      </ul>
+    </main>
+
+    <footer class="wrap">
+      <p>Bluebin · built on the Toyota Production System</p>
+    </footer>
+  </body>
+</html>
