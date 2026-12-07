@@ -1,4 +1,4 @@
-# Bluebin — Design (QFD): the Defect list
+# Bluebin design (QFD): the Defect list
 
 This document designs one tool of Bluebin, the Defect list, used Standalone by one Team with no Line and no platform. It covers recording a Defect, the Defect Board, Countermeasures, Recurrences and the Defect Sheet. It does not cover the platform, sign-in, the Line, or the Skill Matrix. Terms are defined in [CONTEXT.md](CONTEXT.md); who sees and decides what is in [POWERMAP.md](POWERMAP.md); the practice it serves is Sadao Nomura's Dantotsu.
 
@@ -8,7 +8,7 @@ Strength weights used in matrices: **9** strong, **3** medium, **1** weak, blank
 
 ---
 
-## 1. Goals — the WHATs
+## 1. Goals (the WHATs)
 
 | ID | Goal | Weight | Source |
 |----|------|:------:|--------|
@@ -22,7 +22,7 @@ Strength weights used in matrices: **9** strong, **3** medium, **1** weak, blank
 
 Left out on purpose: counting fewer Defects. The aim is to find them earlier, and a Team rewarded for a lower count stops recording.
 
-## 2. Functions — the HOWs
+## 2. Functions (the HOWs)
 
 | ID | Function | Dir | Target (now) | Target (future) |
 |----|----------|:---:|--------------|-----------------|
@@ -44,7 +44,7 @@ Left out on purpose: counting fewer Defects. The aim is to find them earlier, an
 
 ## 3. Competitive assessment
 
-**Goal ratings** — 0 to 5 per goal. These are judgments made in this session, not measurements.
+**Goal ratings:** 0 to 5 per goal. These are judgments made in this session, not measurements.
 
 | Goal | Us (target) | Paper board, as in Dantotsu | Issue tracker with a "bug" label | Post-mortem document |
 |------|:-----------:|:---------------------------:|:--------------------------------:|:--------------------:|
@@ -56,7 +56,7 @@ Left out on purpose: counting fewer Defects. The aim is to find them earlier, an
 | G6 start alone on Monday | 5 | 5 | 3 | 4 |
 | G7 learning reaches others | 4 | 2 | 2 | 3 |
 
-**Function benchmarks** — measured values only.
+**Function benchmarks:** measured values only.
 
 | Function | Us (target) | Paper board | Issue tracker | Post-mortem |
 |----------|-------------|-------------|---------------|-------------|
@@ -64,24 +64,24 @@ Left out on purpose: counting fewer Defects. The aim is to find them earlier, an
 
 **What this tells us:** the paper board is the alternative to beat, and it wins on G2: a board on the wall of the place where the work is done creates urgency that a screen does not. The tool must not try to beat it there. It earns its place where paper is weak: keeping the history (G4), seeing a Recurrence months later (G5), and reaching people who never pass that wall (G7). A Team that sits together and keeps a paper board loses little by not using this tool, and the design should say so. An issue tracker fails mostly on G3 and G2: it has an assignee and a reporter on every item, and it hides Defects in a list among other work.
 
-## 4. Cascade — Goals → Functions → How → Components
+## 4. Cascade from Goals to Components
 
 - **G1** Whoever finds a Defect records it at once  _W:10_
   - **F1** Record a Defect in one line  _Dir↓ Target ≤ 60 s_
     - **How**: one text line and one choice of who found it; everything else is optional and comes later
       - **Component**: C2 Record form
       - **Component**: C3 Fact log
-    - **How**: a form with the Defect Sheet's five lines at recording — rejected, see T5
+    - **How**: a form with the Defect Sheet's five lines at recording (rejected, see T5)
   - **F3** Keep people out of the record  _Dir→ Target 0 person fields_
     - **How**: the record has no author, no assignee and no "who made it"; the finder chooses a kind of finder, not a name
       - **Component**: C2 Record form
       - **Component**: C3 Fact log
-    - **How**: record the author and hide it in the views — rejected, see T4
+    - **How**: record the author and hide it in the views (rejected, see T4)
 - **G2** The Team sees at a glance where its Defects are found  _W:9_
   - **F4** Show where Defects are found, at a glance  _Dir↓ Target ≤ 5 s_
     - **How**: one screen with four columns, A to D, each holding the Defects that wait, made to stay open on a wall screen
       - **Component**: C4 Defect Board
-    - **How**: a list with filters — rejected, see T6
+    - **How**: a list with filters (rejected, see T6)
   - **F5** Show how long each Defect has waited  _Dir↑ Target 100 %_
     - **How**: each waiting Defect carries its age; over one working day it is marked
       - **Component**: C4 Defect Board
@@ -92,7 +92,7 @@ Left out on purpose: counting fewer Defects. The aim is to find them earlier, an
   - **F6** Show the movement between Defect Categories over time  _Dir↑ Target 12 weeks_
     - **How**: the share of each Category per week, as shares and not as counts
       - **Component**: C5 Category trend
-    - **How**: a count of Defects per week — rejected, see T7
+    - **How**: a count of Defects per week (rejected, see T7)
 - **G5** A Defect gets its Countermeasure fast, and a Recurrence is seen  _W:8_
   - **F7** Attach a Countermeasure in one line  _Dir↓ Target ≤ 30 s_
     - **How**: one dated line on the Defect; the Defect then leaves the waiting part of the board
@@ -100,12 +100,12 @@ Left out on purpose: counting fewer Defects. The aim is to find them earlier, an
   - **F8** Link a Defect to an earlier one like it  _Dir↓ Target ≤ 10 s_
     - **How**: a person links two Defects by hand; the tool marks a Recurrence when the earlier one had a Countermeasure
       - **Component**: C7 Recurrence link
-    - **How**: automatic matching of similar text — deferred, see Tensions
+    - **How**: automatic matching of similar text (deferred, see Tensions)
 - **G6** A Team starts alone on a Monday  _W:8_
   - **F2** Start with no setup  _Dir↓ Target 0 accounts_
     - **How**: a Defect Board is created in one action and reached by a link only its Team has
       - **Component**: C1 Board link
-    - **How**: accounts and sign-in — rejected for Standalone, see T1
+    - **How**: accounts and sign-in (rejected for Standalone, see T1)
   - **F11** Hand over every fact for a Commitment  _Dir→ Target 100 %_
     - **How**: the store is a log of dated facts, exported whole
       - **Component**: C3 Fact log
@@ -118,7 +118,7 @@ Left out on purpose: counting fewer Defects. The aim is to find them earlier, an
     - **How**: a read-only link to that one Sheet
       - **Component**: C8 Defect Sheet
 
-## 5. House — Goals × Functions
+## 5. House: Goals × Functions
 
 |          | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 |
 |----------|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -134,7 +134,7 @@ Left out on purpose: counting fewer Defects. The aim is to find them earlier, an
 
 **Top engineering priorities (from importance):** recording in one line (F1) stands well above the rest, because four goals depend on a Defect being recorded at all. Keeping people out of the record (F3) comes second: it is the only function that serves G3 strongly, and it is also what makes people willing to record. The board (F4) and the Defect Sheet (F9) tie for third. Passing a Sheet outside (F10) and the export (F11) are last, which fits a Standalone tool with one Team; both would rank higher on the platform.
 
-## 6. Roof — Function × Function tradeoffs
+## 6. Roof: Function × Function tradeoffs
 
 Symbols: `◎` strong reinforcement, `○` mild reinforcement, `×` mild conflict, `⊗` strong conflict.
 
@@ -152,16 +152,16 @@ Symbols: `◎` strong reinforcement, `○` mild reinforcement, `×` mild conflic
 | **F10** |   |   |   |   |   |   |   |   |   | — |   |
 | **F11** |   |   |   |   |   |   |   |   |   |   | — |
 
-**Conflicts that actually shape the design:**
+**Conflicts that shape the design:**
 
-- **F1 ⊗ F9, recording fast against writing the Sheet.** Asking for the five lines when a Defect is recorded is what a 25-minute incident form does. The Sheet is never part of recording: it is opened later, from the Defect, by the Team that made it (T5).
-- **F3 ⊗ F4, no blame against urgency.** A board that says "act now" is one step from a board that says "look who did this". The board groups by Category and, when given, by Job. It never shows who found or who made a Defect, because the record does not hold it (T4). In a Team of one this protection is thin; see Tensions.
-- **F1 × F4 and F1 × F6, few fields against something to show.** The board and the trend need a Category for every Defect. The Category is derived from one choice the finder always knows, who found it, so no field is added for it (T2).
-- **F1 × F8, recording fast against linking.** Looking for an earlier Defect like this one slows recording. Linking is done afterwards, from the board.
-- **F3 × F5, no blame against showing age.** A Defect marked as waiting too long puts pressure on someone. The age belongs to the Defect and the Team; the mark is the same for all and names nobody.
-- **F2 × F10 and F2 × F11, no accounts against control.** With no accounts, a link is the only key: anyone who gets it reads and records. A Sheet link gives one Sheet and nothing else. At a Commitment, facts recorded with no author cannot be matched to accounts, which is intended (T1).
+- F1 ⊗ F9, recording fast against writing the Sheet. Asking for the five lines when a Defect is recorded is what a 25-minute incident form does. The Sheet is never part of recording: it is opened later, from the Defect, by the Team that made it (T5).
+- F3 ⊗ F4, no blame against urgency. A board that says "act now" is one step from a board that says "look who did this". The board groups by Category and, when given, by Job. It never shows who found or who made a Defect, because the record does not hold it (T4). In a Team of one this protection is thin; see Tensions.
+- F1 × F4 and F1 × F6, few fields against something to show. The board and the trend need a Category for every Defect. The Category is derived from one choice the finder always knows, who found it, so no field is added for it (T2).
+- F1 × F8, recording fast against linking. Looking for an earlier Defect like this one slows recording. Linking is done afterwards, from the board.
+- F3 × F5, no blame against showing age. A Defect marked as waiting too long puts pressure on someone. The age belongs to the Defect and the Team; the mark is the same for all and names nobody.
+- F2 × F10 and F2 × F11, no accounts against control. With no accounts, a link is the only key: anyone who gets it reads and records. A Sheet link gives one Sheet and nothing else. At a Commitment, facts recorded with no author cannot be matched to accounts, which is intended (T1).
 
-## 7. Components & Function → Component map
+## 7. Components and the Function × Component map
 
 | ID | Component | ADR |
 |----|-----------|-----|
@@ -206,7 +206,7 @@ Suggested build, not yet decided with the user: a Vue single-page app with a Gle
 | 5 | F2 No setup | first Defect ≤ 2 min after landing | first-use test with a Team Leader who has never seen the tool | open on a board that already holds three example Defects, cleared in one action |
 | 6 | F5 Age of waiting Defects | 100 % shown, marked after 1 working day | the board itself; a check that no waiting Defect lacks an age | fall back to calendar days when no Working Calendar is set |
 
-## 9. Tradeoffs — Got / Paid / ADR
+## 9. Tradeoffs: Got, Paid, ADR
 
 | ID | Tradeoff | Got | Paid | ADR |
 |----|----------|-----|------|-----|
@@ -221,30 +221,29 @@ Suggested build, not yet decided with the user: a Vue single-page app with a Gle
 
 ### Tensions being watched (unresolved by design)
 
-- **Urgency against blame in a Team of one or two.** The board never shows a person, but when a Team is one person, the board is that person's. Nothing is done about it, as decided for figures in general (ADR-0003). **Trigger to revisit:** a Team Leader reports that someone stopped recording because of the board.
-- **Names typed into the free text.** The record has no field for a person, and the one line of text can still hold a name. The form says what to write and the Team can edit. **Trigger to revisit:** names found in more than one Defect in twenty.
-- **A Defect found by the Team after its Users had it.** By T2 it is Category A or B. A monitoring alert on a live fault is counted as found early, which flatters the Team. **Trigger to revisit:** the Team's own review shows such Defects are common; then add a second choice, "had it reached Users?".
-- **What "like an earlier one" means.** A person decides, by linking. Two people may link differently, and many Recurrences will go unlinked. **Trigger to revisit:** the board holds more than a few hundred Defects; then let a Machine propose candidates, with a person confirming.
-- **The board as a count in disguise.** Four columns with cards in them can be read as a score even though no number is shown. **Trigger to revisit:** a Team is praised or blamed for the size of a column.
-- **Which Team made it, with no Line.** Standalone, the board is one Team's and "the Team that made it" is assumed to be that Team. A Defect made elsewhere has no place to go. **Trigger to revisit:** a second Team of the same company starts a board.
+- Urgency against blame in a Team of one or two. The board never shows a person, but when a Team is one person, the board is that person's. Nothing is done about it, as decided for figures in general (ADR-0003). **Trigger to revisit:** a Team Leader reports that someone stopped recording because of the board.
+- Names typed into the free text. The record has no field for a person, and the one line of text can still hold a name. The form says what to write and the Team can edit. **Trigger to revisit:** names found in more than one Defect in twenty.
+- A Defect found by the Team after its Users had it. By T2 it is Category A or B. A monitoring alert on a live fault is counted as found early, which flatters the Team. **Trigger to revisit:** the Team's own review shows such Defects are common; then add a second choice, "had it reached Users?".
+- What "like an earlier one" means. A person decides, by linking. Two people may link differently, and many Recurrences will go unlinked. **Trigger to revisit:** the board holds more than a few hundred Defects; then let a Machine propose candidates, with a person confirming.
+- The board as a count in disguise. Four columns with cards in them can be read as a score even though no number is shown. **Trigger to revisit:** a Team is praised or blamed for the size of a column.
+- Which Team made it, with no Line. Standalone, the board is one Team's and "the Team that made it" is assumed to be that Team. A Defect made elsewhere has no place to go. **Trigger to revisit:** a second Team of the same company starts a board.
 
 ## 10. Inconsistencies spotted and fixed
 
-- **Defect Category C and D did not match Nomura.** The glossary had C as "after delivery, by the Line itself" and D as "its Customer or its Users". The user's reading notes give Nomura's four classes as in-process, internally found, externally found, and market. Fixed in CONTEXT.md: the Category is told by who found the Defect, with C the Customer and D the Users. This uses the Customer and User split the glossary already has, and it makes the Category a fact the finder always knows. It changes a term the user had confirmed, so it needs their confirmation.
-- **A Defect was defined as a Piece.** A Team with no Line has no Pieces, and a failed backup is a Defect and no Piece. Fixed: "something a Team made or runs".
-- **"Finished" in the definition of Defect** collided with the term Finished, the state of a Piece the Line has done all its work on. Fixed: "handed it on".
-- **"Nobody records a Defect without signing in" against Standalone**, where "anyone" uses a tool and nothing needs the platform. Fixed: the rule is scoped to the platform, and a Standalone Defect Board is reached by a link (ADR-0004).
-- **Two new terms were needed**: Defect Board and Recurrence. Both are now in CONTEXT.md.
-- **Nomura's board is kept by a quality department; ours by the Team.** Not changed: a Standalone Team has no such department. Recorded so the difference is a choice and not an oversight.
-- **Nomura's teams write by hand, to avoid typing getting in the way.** The tool asks for typing. Not resolved; it is T8, and the reason F1 has the tightest target in the budget.
+- Defect Category C and D did not match Nomura. The glossary had C as "after delivery, by the Line itself" and D as "its Customer or its Users". The user's reading notes give Nomura's four classes as in-process, internally found, externally found, and market. Fixed in CONTEXT.md: the Category is told by who found the Defect, with C the Customer and D the Users. This uses the Customer and User split the glossary already has, and it makes the Category a fact the finder always knows. It changes a term the user had confirmed, so it needs their confirmation.
+- A Defect was defined as a Piece. A Team with no Line has no Pieces, and a failed backup is a Defect and no Piece. Fixed: "something a Team made or runs".
+- "Finished" in the definition of Defect collided with the term Finished, the state of a Piece the Line has done all its work on. Fixed: "handed it on".
+- "Nobody records a Defect without signing in" against Standalone, where "anyone" uses a tool and nothing needs the platform. Fixed: the rule is scoped to the platform, and a Standalone Defect Board is reached by a link (ADR-0004).
+- Two new terms were needed: Defect Board and Recurrence. Both are now in CONTEXT.md.
+- Nomura's board is kept by a quality department; ours by the Team. Not changed: a Standalone Team has no such department. Recorded so the difference is a choice and not an oversight.
+- Nomura's teams write by hand, to avoid typing getting in the way. The tool asks for typing. Not resolved; it is T8, and the reason F1 has the tightest target in the budget.
 
 ---
 
 ## How to keep this honest
 
-- When a new ADR lands → add its components to §7 and re-score affected rows.
-- When a spike / measurement returns numbers → update §3 benchmarks and §8 `Target` / `Watched on`.
-- WHATs change rarely; HOWs change with each release; matrices are recomputed
-  when either side changes.
-- If a section becomes empty after edits, delete it — empty sections lie.
+- When a new ADR lands, add its components to §7 and re-score the rows it affects.
+- When a spike or a measurement returns numbers, update the benchmarks in §3 and `Target` and `Watched on` in §8.
+- WHATs change rarely and HOWs change with each release; recompute the matrices when either side changes.
+- If a section is left empty after edits, delete it rather than keep the heading.
 - The weights in §1 were proposed, not agreed. When the user sets them, recompute §5 and §7.
