@@ -4,9 +4,9 @@ A Line that makes several Products has to decide how much of itself each one get
 
 ## Considered Options
 
-- **The Mix from the Demands waiting**, as a factory sets its mix from orders. Refused: a queue of requests measures who complains most, not what Users need.
-- **A stretch of weeks per Product.** Refused: it is a batch, and every other Product waits its turn.
-- **A date on each Demand, with the Sequence computed from the dates.** Refused: dates negotiated one by one add up to more than the Line makes, and nobody sees it until the end.
+- The Mix from the Demands waiting, as a factory sets its mix from orders. Refused: a queue of requests measures who complains most, not what Users need.
+- A stretch of weeks per Product. Refused: it is a batch, and every other Product waits its turn.
+- A date on each Demand, with the Sequence computed from the dates. Refused: dates negotiated one by one add up to more than the Line makes, and nobody sees it until the end.
 
 ## Consequences
 

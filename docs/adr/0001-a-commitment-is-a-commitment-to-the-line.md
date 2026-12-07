@@ -4,8 +4,8 @@ The tools are independent, so the obvious platform is a set of tools a Team turn
 
 ## Considered Options
 
-- **A set of tools picked after joining.** Easier to join, but the plan and the radar would rest on numbers typed by hand, and two tools could show two versions of one fact.
-- **One store with no Standalone use.** Refused: anyone must be able to use one tool alone, with no platform.
+- A set of tools picked after joining. Easier to join, but the plan and the radar would rest on numbers typed by hand, and two tools could show two versions of one fact.
+- One store with no Standalone use. Refused: anyone must be able to use one tool alone, with no platform.
 
 ## Consequences
 

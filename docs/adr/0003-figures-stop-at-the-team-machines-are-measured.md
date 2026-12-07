@@ -4,9 +4,9 @@ The Line knows who held every Piece, so Defects, Rework and Cycle Time per perso
 
 ## Considered Options
 
-- **Per-person figures for the Team Leader only.** Refused: once the platform holds the number, someone above will ask for it.
-- **Hiding the figures of a Team of fewer than three from its Group Leader.** Refused: a Team of one or two is a Team like any other, and its Group Leader needs its figures to help it. In such a Team the figures are close to one person's, and that is accepted.
-- **Agents as Team Members, with seats and Assignments.** Refused: responsibility and learning belong to people, and the rule above would then hide how far a Machine can be trusted.
+- Per-person figures for the Team Leader only. Refused: once the platform holds the number, someone above will ask for it.
+- Hiding the figures of a Team of fewer than three from its Group Leader. Refused: a Team of one or two is a Team like any other, and its Group Leader needs its figures to help it. In such a Team the figures are close to one person's, and that is accepted.
+- Agents as Team Members, with seats and Assignments. Refused: responsibility and learning belong to people, and the rule above would then hide how far a Machine can be trusted.
 
 ## Consequences
 

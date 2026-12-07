@@ -4,8 +4,8 @@ On the platform, nobody records a Defect without signing in. For the Defect list
 
 ## Considered Options
 
-- **Accounts and sign-in from the start**, as on the platform. Refused for Standalone: it puts an invitation step before the first Defect, and it gives every record an author.
-- **Sign-in to create a board, a link to record on it.** Refused for now: it still asks the Team Leader for an account before anything is seen.
+- Accounts and sign-in from the start, as on the platform. Refused for Standalone: it puts an invitation step before the first Defect, and it gives every record an author.
+- Sign-in to create a board, a link to record on it. Refused for now: it still asks the Team Leader for an account before anything is seen.
 
 ## Consequences
 
