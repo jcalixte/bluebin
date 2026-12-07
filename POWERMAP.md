@@ -2,6 +2,44 @@
 
 Who answers for what, who decides what, and who sees what on Bluebin. Every cell restates a rule of [CONTEXT.md](CONTEXT.md), which stays the source; no cell is left open.
 
+```mermaid
+flowchart TB
+  EX["`**Executive**
+  the choice between Products,
+  the Mix when Asks exceed a Line`"]
+  US(["User"])
+  CU(["Customer"])
+  CE["`**Chief Engineer**
+  one Product, to its Users`"]
+  AN(["Anyone signed in"])
+
+  subgraph LINE["Line"]
+    GL["`**Group Leader**
+    the Line: its Demands,
+    whether it delivers`"]
+    subgraph TEAM["Team: decides its own Standards"]
+      TL["`**Team Leader**
+      the Team: levels and training`"]
+      TM["`**Team Member**
+      the Assignment in hand,
+      their own Plan`"]
+      MA(["Machine"])
+    end
+  end
+
+  EX -- helps --> CE
+  EX ~~~ US & CU
+  US -- is seen: Observations --> CE
+  CU -- asks for a Demand --> CE
+  CU --- |is told a Promise| GL
+  CE -- accepts Demands, shapes each Change --> LINE
+  AN -- records a Defect --> LINE
+  GL -- helps --> TEAM
+  TL -- comes at an Andon --> TM & MA
+```
+
+Each box names what its role answers for and the first thing it decides; the tables below hold every rule.
+
 ## Roles on the platform
 
 | Role | Answers for | Decides | Is helped by | Helps |
